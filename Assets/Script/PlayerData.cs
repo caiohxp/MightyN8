@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class PlayerData : MonoBehaviour
@@ -6,7 +7,26 @@ public class PlayerData : MonoBehaviour
     public int totalPoints;
     public int health = 10;
 
-    // A ordem do enum é a ordem em que a tecla E/Q percorre os modos
+    [Header("Player Numeric Value")]
+    public int basePlayerValue = 8;
+    public int playerValueBonus = 0;
+
+    [Header("Bonus Timer")]
+    [Tooltip("Duração total do bônus dos frutos em segundos")]
+    public float bonusDuration = 8f;
+    [Tooltip("Quantos segundos finais o indicador deve piscar avisando que vai acabar")]
+    public float bonusWarningTime = 3f;
+
+    public float BonusTimeRemaining { get; private set; } = 0f;
+    public bool IsBonusExpiring => playerValueBonus != 0 && BonusTimeRemaining > 0f && BonusTimeRemaining <= bonusWarningTime;
+
+    // Valor final usado pela gangorra, blocos, etc. (Ex: 8 + 5 = 13)
+    public int CurrentPlayerValue => basePlayerValue + playerValueBonus;
+
+    // Dispara (bonusAtual, valorTotalAtual) sempre que o valor mudar
+    public event Action<int, int> OnPlayerValueChanged;
+
+    // A ordem do enum é a ordem em que a tecla Q percorre os modos
     public enum MathOperation { Sum, Sub, Multi, Div }
 
     [Header("Ammo & Multiplier")]
@@ -30,6 +50,35 @@ public class PlayerData : MonoBehaviour
     void Update()
     {
         SwitchWeaponWithKeyboard();
+        UpdateBonusTimer();
+    }
+
+    private void UpdateBonusTimer()
+    {
+        if (playerValueBonus == 0 || BonusTimeRemaining <= 0f) return;
+
+        BonusTimeRemaining -= Time.deltaTime;
+        if (BonusTimeRemaining <= 0f)
+        {
+            ResetValueBonus();
+        }
+    }
+
+    public void AddValueBonus(int amount)
+    {
+        playerValueBonus += amount;
+
+        // Renova o tempo se houver bônus ativo; zera o timer se a soma resultar em 0
+        BonusTimeRemaining = playerValueBonus != 0 ? bonusDuration : 0f;
+
+        OnPlayerValueChanged?.Invoke(playerValueBonus, CurrentPlayerValue);
+    }
+
+    public void ResetValueBonus()
+    {
+        playerValueBonus = 0;
+        BonusTimeRemaining = 0f;
+        OnPlayerValueChanged?.Invoke(playerValueBonus, CurrentPlayerValue);
     }
 
     public bool IsUnlocked(MathOperation operation)
@@ -44,20 +93,19 @@ public class PlayerData : MonoBehaviour
         return false;
     }
 
-    // Vai para a próxima operação desbloqueada, pulando as bloqueadas
-    // e voltando ao início quando chega no fim
+    // Troca de operação apenas com Q, deixando o E livre para interagir/coletar
     private void SwitchWeaponWithKeyboard()
     {
-        if (!Input.GetKeyDown(KeyCode.E) && !Input.GetKeyDown(KeyCode.Q)) return;
+        if (!Input.GetKeyDown(KeyCode.Q)) return;
 
-        int total = System.Enum.GetValues(typeof(MathOperation)).Length;
+        int total = Enum.GetValues(typeof(MathOperation)).Length;
 
         for (int i = 1; i <= total; i++)
         {
-            MathOperation candidato = (MathOperation)(((int)currentMode + i) % total);
-            if (IsUnlocked(candidato))
+            MathOperation candidate = (MathOperation)(((int)currentMode + i) % total);
+            if (IsUnlocked(candidate))
             {
-                currentMode = candidato;
+                currentMode = candidate;
                 return;
             }
         }

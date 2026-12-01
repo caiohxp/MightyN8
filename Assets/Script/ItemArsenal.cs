@@ -1,58 +1,36 @@
 using UnityEngine;
 
-public class ItemArsenal : MonoBehaviour
+public class ItemArsenal : InteractableCollectible
 {
     public enum TipoItem { Municao, UnlockSoma, UnlockSubtracao, UnlockMultiplicacao, UnlockDivisao }
+
+    [Header("Arsenal Settings")]
     public TipoItem tipoDoItem;
     public int quantidadeMunicao = 5;
-    
-    // Trava que impede o Otto de "pegar o item no ar"
-    private bool prontaParaColetar = false;
 
-    void OnCollisionEnter2D(Collision2D collision)
+    protected override bool RequiresSolidCollider => true;
+
+    protected override void OnCollect(GameObject player)
     {
-        // 1. Se bateu em qualquer coisa que NÃO seja o Player (ex: Chão, Parede), o item destranca
-        if (collision.gameObject.layer != 9 && !collision.gameObject.CompareTag("Player"))
-        {
-            prontaParaColetar = true;
-        }
+        if (PlayerData.instance == null) return;
 
-        // 2. Se o item já bateu no chão (está pronto) e quem encostar for o Otto, faz a coleta
-        if (prontaParaColetar)
+        switch (tipoDoItem)
         {
-            if (collision.gameObject.layer == 9 || collision.gameObject.CompareTag("Player"))
-            {
-                ColetarItem();
-            }
+            case TipoItem.Municao:
+                PlayerData.instance.universalAmmo += quantidadeMunicao;
+                break;
+            case TipoItem.UnlockSoma:
+                PlayerData.instance.unlockedSum = true;
+                break;
+            case TipoItem.UnlockSubtracao:
+                PlayerData.instance.unlockedSub = true;
+                break;
+            case TipoItem.UnlockMultiplicacao:
+                PlayerData.instance.unlockedMulti = true;
+                break;
+            case TipoItem.UnlockDivisao:
+                PlayerData.instance.unlockedDiv = true;
+                break;
         }
-    }
-
-    // Isola a lógica dos bônus matemáticos para manter o código limpo
-    private void ColetarItem()
-    {
-        if (PlayerData.instance != null)
-        {
-            switch (tipoDoItem)
-            {
-                case TipoItem.Municao:
-                    PlayerData.instance.universalAmmo += quantidadeMunicao;
-                    break;
-                case TipoItem.UnlockSoma:
-                    PlayerData.instance.unlockedSum = true;
-                    break;
-                case TipoItem.UnlockSubtracao:
-                    PlayerData.instance.unlockedSub = true;
-                    break;
-                case TipoItem.UnlockMultiplicacao:
-                    PlayerData.instance.unlockedMulti = true;
-                    break;
-                case TipoItem.UnlockDivisao:
-                    PlayerData.instance.unlockedDiv = true;
-                    break;
-            }
-        }
-
-        // Destrói o bônus do cenário após a coleta
-        Destroy(gameObject);
     }
 }

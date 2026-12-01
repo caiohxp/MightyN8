@@ -167,7 +167,7 @@ public class GeometricMachine : MonoBehaviour
         Rigidbody2D rb = novaForma.GetComponent<Rigidbody2D>();
         if (rb != null)
         {
-            rb.velocity = new Vector2(-forcaDoTiro, rb.velocity.y);
+            rb.velocity = new Vector2(forcaDoTiro, rb.velocity.y);
         }
     }
 

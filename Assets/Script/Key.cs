@@ -1,31 +1,17 @@
 using UnityEngine;
 
-public class LevelKey : MonoBehaviour
+public class LevelKey : InteractableCollectible
 {
-    [HideInInspector] 
+    [HideInInspector]
     public Gate portaoAlvo;
 
-    private bool prontaParaColetar = false;
+    protected override bool RequiresSolidCollider => true;
 
-    void OnCollisionEnter2D(Collision2D collision)
+    protected override void OnCollect(GameObject player)
     {
-        // Se a chave bateu em qualquer coisa que NÃO seja o Player (ex: o chão ou uma parede)
-        if (collision.gameObject.layer != 9 && !collision.gameObject.CompareTag("Player"))
+        if (portaoAlvo != null)
         {
-            prontaParaColetar = true; // Destranca a chave para ser pega
-        }
-
-        // Se o Otto encostar nela E ela já estiver pronta (no chão)
-        if (prontaParaColetar)
-        {
-            if (collision.gameObject.layer == 9 || collision.gameObject.CompareTag("Player"))
-            {
-                if (portaoAlvo != null)
-                {
-                    portaoAlvo.AbrirPortao();
-                }
-                Destroy(gameObject);
-            }
+            portaoAlvo.AbrirPortao();
         }
     }
 }
