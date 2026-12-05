@@ -1,54 +1,76 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
-public class PlataformaQuiz : MonoBehaviour
+public class PlatformQuiz : MonoBehaviour
 {
     [Header("Lógica do Quiz")]
-    public bool respostaCorreta;
+    [FormerlySerializedAs("respostaCorreta")]
+    public bool correctAnswer;
 
     [Header("Configurações do Elevador")]
-    public Transform pontoProximoAndar; 
-    public float velocidadeSubida = 3f;
+    [FormerlySerializedAs("pontoProximoAndar")]
+    public Transform nextFloorPoint;
+    [FormerlySerializedAs("velocidadeSubida")]
+    public float ascentSpeed = 3f;
+
+    [Header("Feedback Visual")]
+    [Tooltip("Cor original da plataforma. Verde só é aplicado enquanto ela se move.")]
+    public Color normalColor = Color.white;
 
     private Rigidbody2D rb;
     private Collider2D col;
     private SpriteRenderer sprite;
-    private bool jaPisou = false;
+    private bool hasBeenSteppedOn = false;
+    private Coroutine movementCoroutine;
+
+    // Quando um target geométrico acerta a plataforma, ela fica congelada até
+    // a máquina correspondente ser resolvida e o Otto pisar nela novamente.
+    private readonly HashSet<GeometricMachine> blockingMachines = new HashSet<GeometricMachine>();
+    private bool blockedByTarget = false;
+    private bool blockResolved = false;
+    private bool movementPausedByTarget = false;
+    private Transform playerParentBeforeRide;
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         col = GetComponent<Collider2D>();
         sprite = GetComponent<SpriteRenderer>();
-        
-        rb.bodyType = RigidbodyType2D.Kinematic;
+        if (sprite != null) normalColor = sprite.color;
+        if (rb != null) rb.bodyType = RigidbodyType2D.Kinematic;
     }
 
     void OnCollisionEnter2D(Collision2D collision)
     {
-        if (!jaPisou && (collision.gameObject.layer == 9 || collision.gameObject.CompareTag("Player")))
+        if (collision.gameObject.layer == 9 || collision.gameObject.CompareTag("Player"))
         {
-            ContactPoint2D contato = collision.GetContact(0);
-            bool pisouPorCima = contato.normal.y < -0.5f;
+            ContactPoint2D contact = collision.GetContact(0);
+            bool steppedFromAbove = contact.normal.y < -0.5f;
 
-            if (pisouPorCima)
+            // Enquanto a máquina ainda não foi resolvida, a plataforma não
+            // aceita uma nova pisada. Depois da resolução, uma nova entrada
+            // do Otto é o gatilho para continuar o elevador.
+            bool canStartMovement = blockedByTarget ? blockResolved : !hasBeenSteppedOn;
+            if (steppedFromAbove && canStartMovement)
             {
-                jaPisou = true; 
+                hasBeenSteppedOn = true;
+                blockedByTarget = false;
+                blockResolved = false;
+                blockingMachines.Clear();
+                StartCoroutine(AttachPlayerNextFrame(collision.transform));
                 
-                // MÁGICA 1: Gruda o Otto na plataforma para ele não deslizar nem tremer
-                collision.transform.SetParent(transform);
-
-                if (respostaCorreta)
+                if (correctAnswer)
                 {
-                    // Resposta certa: Verde e sobe lisinho
-                    sprite.color = Color.green;
-                    StartCoroutine(SubirPlataforma());
+                    // Resposta certa: sobe lisinho; verde indica movimento ativo.
+                    StartAscent();
                 }
                 else
                 {
-                    // Resposta errada: Vermelho, intangível e cai
-                    sprite.color = Color.red;
-                    StartCoroutine(SubirPlataforma());
+                    // Resposta errada: vermelho e se move conforme o fluxo existente.
+                    if (sprite != null) sprite.color = Color.red;
+                    StartAscent();
                 }
             }
         }
@@ -59,19 +81,111 @@ public class PlataformaQuiz : MonoBehaviour
         // Desgruda o Otto quando ele pular fora da plataforma
         if (collision.gameObject.layer == 9 || collision.gameObject.CompareTag("Player"))
         {
-            collision.transform.SetParent(null);
+            RestorePlayerParent(collision.transform);
         }
     }
 
-    IEnumerator SubirPlataforma()
+    void StartAscent()
     {
-        if (pontoProximoAndar != null)
+        movementPausedByTarget = false;
+        if (movementCoroutine != null) StopCoroutine(movementCoroutine);
+        movementCoroutine = StartCoroutine(MovePlatformUp());
+    }
+
+    void AttachPlayer(Transform playerTransform)
+    {
+        if (playerTransform == null || !gameObject.activeInHierarchy || !playerTransform.gameObject.activeInHierarchy) return;
+        if (playerParentBeforeRide == null) playerParentBeforeRide = playerTransform.parent;
+        playerTransform.SetParent(transform, true);
+    }
+
+    IEnumerator AttachPlayerNextFrame(Transform playerTransform)
+    {
+        yield return null;
+        if (playerTransform != null && playerTransform.gameObject.activeInHierarchy && gameObject.activeInHierarchy)
+            AttachPlayer(playerTransform);
+    }
+
+    void RestorePlayerParent(Transform playerTransform)
+    {
+        // Unity does not allow parenting changes while this platform is being
+        // activated/deactivated. Wait until both objects are active instead.
+        if (!gameObject.activeInHierarchy || playerTransform == null || !playerTransform.gameObject.activeInHierarchy) return;
+
+        Transform originalParent = playerParentBeforeRide;
+        playerParentBeforeRide = null;
+        playerTransform.SetParent(originalParent != null && originalParent.gameObject.activeInHierarchy ? originalParent : null, true);
+    }
+
+    /// <summary>
+    /// Congela a plataforma no ponto exato em que o target geométrico a atingiu.
+    /// A plataforma só poderá ser retomada após a resolução da máquina e uma
+    /// nova pisada do Otto.
+    /// </summary>
+    public void BlockByTarget(GeometricTarget target)
+    {
+        if (target == null || !target.blocksQuizPlatform) return;
+
+        if (movementCoroutine != null)
         {
-            while (Vector2.Distance(transform.position, pontoProximoAndar.position) > 0.1f)
+            StopCoroutine(movementCoroutine);
+            movementCoroutine = null;
+        }
+
+        blockedByTarget = true;
+        blockResolved = false;
+        movementPausedByTarget = true;
+        hasBeenSteppedOn = false;
+
+        if (sprite != null) sprite.color = normalColor;
+
+        if (target.parentMachine != null)
+        {
+            if (!target.parentMachine.IsPuzzleCompleted)
             {
-                transform.position = Vector2.MoveTowards(transform.position, pontoProximoAndar.position, velocidadeSubida * Time.deltaTime);
+                blockingMachines.Add(target.parentMachine);
+                target.parentMachine.RegisterBlockedPlatform(this);
+            }
+            else
+            {
+                blockResolved = true;
+            }
+        }
+        else
+        {
+            // Alvos criados fora de uma GeometricMachine não têm puzzle para
+            // liberar o bloqueio; nesse caso a plataforma fica pronta para a
+            // próxima pisada imediatamente após o impacto.
+            blockResolved = true;
+        }
+    }
+
+    /// <summary>
+    /// Chamado pela máquina quando seu puzzle termina. Se mais de uma máquina
+    /// tiver atingido a plataforma, todas precisam ser resolvidas.
+    /// </summary>
+    public void ReleaseGeometricBlock(GeometricMachine machine)
+    {
+        if (!blockedByTarget) return;
+
+        if (machine != null) blockingMachines.Remove(machine);
+        if (blockingMachines.Count == 0) blockResolved = true;
+    }
+
+    IEnumerator MovePlatformUp()
+    {
+        if (sprite != null && correctAnswer) sprite.color = Color.green;
+
+        if (nextFloorPoint != null)
+        {
+            while (!movementPausedByTarget && Vector2.Distance(transform.position, nextFloorPoint.position) > 0.1f)
+            {
+                transform.position = Vector2.MoveTowards(transform.position, nextFloorPoint.position, ascentSpeed * Time.deltaTime);
                 yield return null;
             }
         }
+
+        movementCoroutine = null;
+        if (sprite != null && correctAnswer) sprite.color = normalColor;
     }
 }

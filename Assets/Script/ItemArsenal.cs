@@ -9,6 +9,7 @@ public class ItemArsenal : InteractableCollectible
     public int quantidadeMunicao = 5;
 
     protected override bool RequiresSolidCollider => true;
+    protected override bool FloatsAfterLanding => true;
 
     protected override void OnCollect(GameObject player)
     {

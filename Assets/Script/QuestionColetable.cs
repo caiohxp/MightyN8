@@ -60,6 +60,5 @@ public class QuestionCollectible : MonoBehaviour
             Debug.LogWarning("QuestionCollectible: não há nenhum QuestionBoard na cena. Coloque o script no quadro do HUD.", this);
         }
 
-        Destroy(gameObject);
     }
 }

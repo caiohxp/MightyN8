@@ -76,9 +76,9 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 918558823
-  m_SortingLayer: 2
-  m_SortingOrder: 1
+  m_SortingLayerID: 1358112377
+  m_SortingLayer: 3
+  m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!114 &7670160211912442005
 MonoBehaviour:
@@ -205,7 +205,7 @@ Transform:
   m_Children:
   - {fileID: 1370879815212473108}
   m_Father: {fileID: 0}
-  m_RootOrder: 42
+  m_RootOrder: 43
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &6317956385634079669
 SpriteRenderer:
@@ -245,8 +245,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 918558823
-  m_SortingLayer: 2
+  m_SortingLayerID: 1358112377
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 3f4bf5e73b4134144a49d226c74048c6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

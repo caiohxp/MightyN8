@@ -6,6 +6,7 @@ public class LevelKey : InteractableCollectible
     public Gate portaoAlvo;
 
     protected override bool RequiresSolidCollider => true;
+    protected override bool FloatsAfterLanding => true;
 
     protected override void OnCollect(GameObject player)
     {
