@@ -58,25 +58,31 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\Script\EnemyUI.cs" />
+    <Compile Include="Assets\Script\SequenceKeyPuzzle.cs" />
     <Compile Include="Assets\Script\ConditionalPlatform.cs" />
     <Compile Include="Assets\Script\Bomber.cs" />
     <Compile Include="Assets\Script\PlayerCombat.cs" />
     <Compile Include="Assets\Script\Chaser.cs" />
     <Compile Include="Assets\Script\Enemy.cs" />
     <Compile Include="Assets\Script\MathBlock.cs" />
+    <Compile Include="Assets\Script\QuestionColetable.cs" />
     <Compile Include="Assets\Script\Bullets.cs" />
     <Compile Include="Assets\Script\HUD.cs" />
     <Compile Include="Assets\Script\ItemArsenal.cs" />
     <Compile Include="Assets\Menu\soundManager.cs" />
     <Compile Include="Assets\Script\PlayerHealth.cs" />
+    <Compile Include="Assets\Script\CentipedeEnemy.cs" />
     <Compile Include="Assets\Script\GeometricMachine.cs" />
     <Compile Include="Assets\Script\FeedbackBlock.cs" />
     <Compile Include="Assets\Script\CameraPlayer.cs" />
+    <Compile Include="Assets\Script\CentipedeSegment.cs" />
     <Compile Include="Assets\Script\PlatformQuiz.cs" />
     <Compile Include="Assets\Script\EnemyShooterBullet.cs" />
     <Compile Include="Assets\Script\Key.cs" />
     <Compile Include="Assets\Menu\sound.cs" />
+    <Compile Include="Assets\Script\QuestionBoard.cs" />
     <Compile Include="Assets\Script\GeometricTarget.cs" />
+    <Compile Include="Assets\Script\SequenceKey.cs" />
     <Compile Include="Assets\Script\IAtingivel.cs" />
     <Compile Include="Assets\Script\CalcNota.cs" />
     <Compile Include="Assets\Script\MathEvaluator.cs" />
@@ -91,15 +97,21 @@
     <Compile Include="Assets\Script\InstantiatePrefab.cs" />
     <Compile Include="Assets\Menu\menuPrincipalManager.cs" />
     <Compile Include="Assets\Script\PlayerData.cs" />
+    <Compile Include="Assets\Script\PlayerBonusIndicator.cs" />
+    <Compile Include="Assets\Script\GeometricTree.cs" />
     <Compile Include="Assets\Script\Shooter.cs" />
     <Compile Include="Assets\Script\DestructBlock.cs" />
     <Compile Include="Assets\Script\CameraZoneTrigger.cs" />
     <Compile Include="Assets\Script\Player.cs" />
+    <Compile Include="Assets\Script\GangorraMatematica.cs" />
     <Compile Include="Assets\Script\GameController.cs" />
     <Compile Include="Assets\Script\PortaInicialSala.cs" />
     <Compile Include="Assets\Script\TelaMenu.cs" />
+    <Compile Include="Assets\Script\InteractableCollectible.cs" />
+    <Compile Include="Assets\Script\PlataformaGangorra.cs" />
     <Compile Include="Assets\Script\PortaInterativa.cs" />
     <Compile Include="Assets\Script\BooleanObstacle.cs" />
+    <Compile Include="Assets\Script\GeometricFruit.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />
