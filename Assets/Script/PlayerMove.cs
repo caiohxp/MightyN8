@@ -17,6 +17,10 @@ public class PlayerMove : MonoBehaviour
     public float groundGraceTime = 0.06f;
     public float ignoreGroundAfterJump = 0.10f;
 
+    [Header("Bounce (blocos quicantes)")]
+    public float bounceJumpCutGrace = 0.15f;
+    private float noJumpCutUntil = -999f;
+
     [HideInInspector] public bool isJumping;
     [HideInInspector] public bool doubleJump;
     [HideInInspector] public bool isGrounded;
@@ -78,8 +82,7 @@ public class PlayerMove : MonoBehaviour
 
     void Jump()
     {
-        // 1. O Pulo Máximo (Aperta o botão)
-        if (Input.GetButtonDown("Jump"))
+        if (Input.GetButtonUp("Jump") && Time.time >= noJumpCutUntil)
         {
             if (combat != null) combat.CancelAttacks();
 
@@ -130,6 +133,28 @@ public class PlayerMove : MonoBehaviour
         anim.SetBool("jump", !isGrounded);
 
         if (isGrounded) doubleJump = true;
+    }
+
+    public float GetJumpVelocity()
+    {
+        return JumpForce / rig.mass;
+    }
+
+    public void Bounce(float velocityY)
+    {
+        if (combat != null) combat.CancelAttacks();
+
+        ignoreGroundUntil = Time.time + ignoreGroundAfterJump;
+        lastGroundedTime = -999f;
+        isGrounded = false;
+        isJumping = true;
+        noJumpCutUntil = Time.time + bounceJumpCutGrace;
+
+        anim.SetBool("walk", false);
+        anim.SetBool("jump", true);
+        anim.SetTrigger("TriggerJump");
+
+        rig.velocity = new Vector2(rig.velocity.x, velocityY);
     }
 
     public void SetPushing(bool empurrando)

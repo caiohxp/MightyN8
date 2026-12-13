@@ -22,8 +22,10 @@ public class SequenceKey : MonoBehaviour
     [SerializeField] private float bobSpeed = 1.5f;
 
     [Header("Bounce")]
-    [SerializeField] private float bounceForce = 14f;   // forca fixa para o salto sempre alcancar a proxima tecla
-    [SerializeField] private float stepCooldown = 0.2f; // evita contar dois pisos no mesmo toque
+    [SerializeField] private float bounceMultiplier = 1.15f;    // multiplo da velocidade do pulo normal do Otto
+    [SerializeField] private float heldJumpMultiplier = 1.3f;   // quique maior se o botao de pulo estiver segurado
+    [SerializeField] private float stepCooldown = 0.2f;         // evita contar dois pisos no mesmo toque
+    [SerializeField] private float topTolerance = 0.15f;        // quanto abaixo do topo ainda conta como "por cima"
 
     [Header("Press Animation")]
     [SerializeField] private float pressDuration = 0.35f;
@@ -52,8 +54,7 @@ public class SequenceKey : MonoBehaviour
     public int Number => number;
     public KeyState State { get; private set; }
 
-    // O puzzle escuta este evento para saber quando o Otto pisou na tecla
-    public event System.Action<SequenceKey> Stepped;
+    public event System.Action<SequenceKey, PlayerMove> Stepped;
 
     private Rigidbody2D rb;
     private Collider2D keyCollider;
@@ -105,27 +106,19 @@ public class SequenceKey : MonoBehaviour
         PlayerMove player = collision.collider.GetComponentInParent<PlayerMove>();
         if (player == null) return;
 
-        // A normal do contato aponta do Otto para a tecla: para baixo (y < 0) = pisou por cima
-        bool fromAbove = false;
-        foreach (ContactPoint2D contact in collision.contacts)
-        {
-            if (contact.normal.y < -0.5f)
-            {
-                fromAbove = true;
-                break;
-            }
-        }
-        if (!fromAbove) return;
+        // Pisou por cima: o pe do Otto precisa estar perto ou acima do topo da tecla
+        float feetY = collision.collider.bounds.min.y;
+        float keyTop = keyCollider.bounds.max.y;
+        if (feetY < keyTop - topTolerance) return;
 
         lastStepTime = Time.time;
 
-        // Quique: mantem a velocidade horizontal e define a vertical
-        Rigidbody2D playerRb = collision.rigidbody;
-        if (playerRb != null)
-            playerRb.velocity = new Vector2(playerRb.velocity.x, bounceForce);
+        // Quique relativo ao pulo normal; segurando o botao de pulo o quique e maior
+        float multiplier = Input.GetButton("Jump") ? heldJumpMultiplier : bounceMultiplier;
+        player.Bounce(player.GetJumpVelocity() * multiplier);
 
         PlayPressAnimation();
-        Stepped?.Invoke(this);
+        Stepped?.Invoke(this, player);
     }
 
     public void SetNumber(int newNumber)

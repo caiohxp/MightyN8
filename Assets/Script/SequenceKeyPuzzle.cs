@@ -14,6 +14,7 @@ public class SequenceKeyPuzzle : MonoBehaviour
 
     [Header("Rules")]
     [SerializeField] private bool ignoreRepeatOnLastKey = true; // pisar de novo na ultima tecla certa nao conta como erro
+    [SerializeField] private bool damageOnWrongStep = true; // errar tira 1 de vida do Otto
 
     [Header("Solve")]
     [SerializeField] private float solveDelay = 0.4f;   // pausa antes de comecar a quebrar
@@ -61,7 +62,7 @@ public class SequenceKeyPuzzle : MonoBehaviour
             if (key != null) key.Stepped -= HandleKeyStepped;
     }
 
-    private void HandleKeyStepped(SequenceKey key)
+    private void HandleKeyStepped(SequenceKey key, PlayerMove player)
     {
         if (solved || requiredSequence.Count == 0) return;
         if (ignoreRepeatOnLastKey && key == lastCorrectKey) return;
@@ -81,11 +82,11 @@ public class SequenceKeyPuzzle : MonoBehaviour
         }
         else
         {
-            HandleWrongStep(key);
+            HandleWrongStep(key, player);
         }
     }
 
-    private void HandleWrongStep(SequenceKey wrongKey)
+    private void HandleWrongStep(SequenceKey wrongKey, PlayerMove player)
     {
         // Todas as teclas ja pisadas piscam em vermelho e o progresso volta ao zero
         foreach (SequenceKey pressed in pressedOrder)
@@ -96,6 +97,12 @@ public class SequenceKeyPuzzle : MonoBehaviour
         pressedOrder.Clear();
         currentIndex = 0;
         lastCorrectKey = null;
+
+        if (damageOnWrongStep && player != null)
+        {
+            PlayerHealth health = player.GetComponent<PlayerHealth>();
+            if (health != null) health.TakeDamage(wrongKey.transform.position.x, true);
+        }
 
         PlayClip(wrongClip);
         onWrongStep?.Invoke();
