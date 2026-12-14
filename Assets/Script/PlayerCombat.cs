@@ -66,10 +66,11 @@ public class PlayerCombat : MonoBehaviour
         Punch();
     }
 
-    void Shot()
+   void Shot()
     {
         if (Input.GetButtonDown("Fire1") && nextFire < Time.time && !isShooting && !isPunching)
         {
+            if (PlayerData.instance == null || !PlayerData.instance.unlockedSum) return;
             if (PlayerData.instance.universalAmmo <= 0) return;
 
             PlayerData.instance.universalAmmo--;

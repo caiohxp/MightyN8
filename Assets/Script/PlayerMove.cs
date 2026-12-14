@@ -82,7 +82,8 @@ public class PlayerMove : MonoBehaviour
 
     void Jump()
     {
-        if (Input.GetButtonUp("Jump") && Time.time >= noJumpCutUntil)
+        // 1. Início do pulo (ao APERTAR o botão)
+        if (Input.GetButtonDown("Jump"))
         {
             if (combat != null) combat.CancelAttacks();
 
@@ -106,8 +107,8 @@ public class PlayerMove : MonoBehaviour
             }
         }
 
-        // 2. O Corte do Pulo (Solta o botão cedo)
-        if (Input.GetButtonUp("Jump"))
+        // 2. O Corte do Pulo (ao SOLTAR o botão cedo, respeitando a janela do Bounce)
+        if (Input.GetButtonUp("Jump") && Time.time >= noJumpCutUntil)
         {
             // Checa se o Otto ainda está subindo (velocidade Y maior que 0)
             if (rig.velocity.y > 0)

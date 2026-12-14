@@ -102,32 +102,35 @@ public class HUD : MonoBehaviour
         Color corDoEfeito = Color.white;
         int mult = PlayerData.instance.currentMultiplier;
 
-        // Ativa o destaque da arma certa e cria o texto combinado (ex: "+2", "x3") com a cor do quadrante
-        switch (PlayerData.instance.currentMode)
+        // Só ativa o destaque e o texto central se o modo atual estiver desbloqueado
+        if (PlayerData.instance.IsUnlocked(PlayerData.instance.currentMode))
         {
-            case PlayerData.MathOperation.Sum:
-                if (activeSum) activeSum.SetActive(true);
-                efeitoReal = "+" + mult;
-                corDoEfeito = Color.green;
-                break;
-            case PlayerData.MathOperation.Sub:
-                if (activeSub) activeSub.SetActive(true);
-                efeitoReal = "-" + mult;
-                corDoEfeito = Color.red;
-                break;
-            case PlayerData.MathOperation.Multi:
-                if (activeMulti) activeMulti.SetActive(true);
-                efeitoReal = "x" + mult;
-                corDoEfeito = Color.blue;
-                break;
-            case PlayerData.MathOperation.Div:
-                if (activeDiv) activeDiv.SetActive(true);
-                efeitoReal = "÷" + mult;
-                corDoEfeito = Color.yellow;
-                break;
+            switch (PlayerData.instance.currentMode)
+            {
+                case PlayerData.MathOperation.Sum:
+                    if (activeSum) activeSum.SetActive(true);
+                    efeitoReal = "+" + mult;
+                    corDoEfeito = Color.green;
+                    break;
+                case PlayerData.MathOperation.Sub:
+                    if (activeSub) activeSub.SetActive(true);
+                    efeitoReal = "-" + mult;
+                    corDoEfeito = Color.red;
+                    break;
+                case PlayerData.MathOperation.Multi:
+                    if (activeMulti) activeMulti.SetActive(true);
+                    efeitoReal = "x" + mult;
+                    corDoEfeito = Color.blue;
+                    break;
+                case PlayerData.MathOperation.Div:
+                    if (activeDiv) activeDiv.SetActive(true);
+                    efeitoReal = "÷" + mult;
+                    corDoEfeito = Color.yellow;
+                    break;
+            }
         }
 
-        // Aplica o "efeito real" no miolo da roda (Centro da roda)
+        // Aplica o "efeito real" no miolo da roda (fica vazio se nada estiver desbloqueado)
         if (textCentralEffect != null)
         {
             textCentralEffect.text = efeitoReal;
