@@ -5,6 +5,8 @@ using UnityEngine.Serialization;
 
 public class GeometricMachine : MonoBehaviour
 {
+    public QuestionCollectible questaoVinculada;
+
     public const int MaxShapes = 16; // 4 shapes x 4 colors
 
     [System.Serializable]
@@ -236,6 +238,8 @@ public class GeometricMachine : MonoBehaviour
     void CompletePuzzle()
     {
         puzzleCompleted = true;
+
+        if (questaoVinculada != null) questaoVinculada.RegistrarProgresso();
 
         // Para a animação (e com ela, os tiros)
         if (animator != null) animator.enabled = false;

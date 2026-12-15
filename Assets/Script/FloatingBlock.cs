@@ -17,6 +17,9 @@ public class FloatingBlock : MonoBehaviour
     public Sprite blocoAbertoSprite;
     private SpriteRenderer spriteRenderer;
 
+    [Header("Questão da Prova")]
+    public QuestionCollectible questaoVinculada;
+
     void Start()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
@@ -59,5 +62,7 @@ public class FloatingBlock : MonoBehaviour
                 scriptDaChave.portaoAlvo = this.portaoQueVaiAbrir;
             }
         }
+
+        if (questaoVinculada != null) questaoVinculada.RegistrarProgresso();
     }
 }

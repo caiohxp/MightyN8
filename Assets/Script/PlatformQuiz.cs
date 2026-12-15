@@ -25,6 +25,10 @@ public class PlatformQuiz : MonoBehaviour
     private bool hasBeenSteppedOn = false;
     private Coroutine movementCoroutine;
 
+    [Header("Questão da Prova")]
+    public QuestionCollectible questaoVinculada;
+    private bool questionProgressRegistered = false;
+
     // Quando um target geométrico acerta a plataforma, ela fica congelada até
     // a máquina correspondente ser resolvida e o Otto pisar nela novamente.
     private readonly HashSet<GeometricMachine> blockingMachines = new HashSet<GeometricMachine>();
@@ -64,6 +68,11 @@ public class PlatformQuiz : MonoBehaviour
                 if (correctAnswer)
                 {
                     // Resposta certa: sobe lisinho; verde indica movimento ativo.
+                    if (!questionProgressRegistered && questaoVinculada != null)
+                    {
+                        questionProgressRegistered = true;
+                        questaoVinculada.RegistrarProgresso();
+                    }
                     StartAscent();
                 }
                 else

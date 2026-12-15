@@ -12,6 +12,8 @@ public class HUD : MonoBehaviour
     private TextMeshProUGUI textHealth;
     public Transform scoreTransform;
     private TextMeshProUGUI textScore;
+    [Tooltip("Formato da nota no HUD (ex: '0.00' mostra 7.50 | '0.0' mostra 7.5)")]
+    public string formatoNota = "0.00";
     public Transform timerTransform;
     private TextMeshProUGUI textTimer;
 
@@ -41,6 +43,8 @@ public class HUD : MonoBehaviour
     public GameObject btnMulti;
     public GameObject btnDiv;
 
+    private QuestionCollectible[] questoesDaFase;
+
     void Start()
     {
         if (healthTransform)
@@ -54,6 +58,9 @@ public class HUD : MonoBehaviour
         if (centralEffectTransform)
             textCentralEffect = centralEffectTransform.GetComponentInChildren<TextMeshProUGUI>();
 
+        // Busca todas as questões da cena uma única vez (inclusive desativadas)
+        questoesDaFase = FindObjectsOfType<QuestionCollectible>(true);
+
         startTime = Time.time;
     }
 
@@ -66,13 +73,34 @@ public class HUD : MonoBehaviour
 
     void UpdateStandardText()
     {
+        if (textScore)
+            textScore.text = CalcularNotaAtual().ToString(formatoNota);
+
         if (PlayerData.instance == null)
             return;
 
-        if (textScore) textScore.text = PlayerData.instance.totalPoints.ToString();
         if (textHealth) textHealth.text = PlayerData.instance.health.ToString();
         if (textAmmo)
             textAmmo.text = "● " + PlayerData.instance.universalAmmo + "/30";
+    }
+
+    float CalcularNotaAtual()
+    {
+        if (questoesDaFase == null || questoesDaFase.Length == 0)
+            return 0f;
+
+        float pontosObtidos = 0f;
+        float pontosTotais = 0f;
+
+        foreach (QuestionCollectible questao in questoesDaFase)
+        {
+            if (questao == null) continue;
+            pontosObtidos += questao.PontuacaoObtida;
+            pontosTotais += questao.valorDaQuestao;
+        }
+
+        float nota = pontosTotais > 0f ? (pontosObtidos / pontosTotais) * 10f : 0f;
+        return Mathf.Clamp(nota, 0f, 10f);
     }
 
     void UpdateSelectionWheel()
@@ -154,7 +182,6 @@ public class HUD : MonoBehaviour
             if (timeRemaining <= 10f)
             {
                 textTimer.color = Color.red;
-                // Efeito simples de pulsar (aumenta e diminui a escala levemente usando o Seno do tempo)
                 float scale = 1f + Mathf.Sin(Time.time * 10f) * 0.1f;
                 timerTransform.localScale = new Vector3(scale, scale, 1f);
             }
@@ -164,6 +191,6 @@ public class HUD : MonoBehaviour
                 timerTransform.localScale = Vector3.one;
             }
         }
-        if(timeRemaining <= 0 && PlayerData.instance != null) PlayerData.instance.health = 0;
+        if (timeRemaining <= 0 && PlayerData.instance != null) PlayerData.instance.health = 0;
     }
 }

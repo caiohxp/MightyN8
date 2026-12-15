@@ -36,6 +36,9 @@ public class SequenceKeyPuzzle : MonoBehaviour
     private int currentIndex;
     private bool solved;
 
+    [Header("Questão da Prova")]
+    public QuestionCollectible questaoVinculada;
+
     // Escala maior em semitons: do, re, mi, fa, sol, la, si, do
     private static readonly int[] MajorScale = { 0, 2, 4, 5, 7, 9, 11, 12 };
 
@@ -111,6 +114,7 @@ public class SequenceKeyPuzzle : MonoBehaviour
 
     private IEnumerator SolveRoutine()
     {
+        if (questaoVinculada != null) questaoVinculada.RegistrarProgresso();
         solved = true;
         yield return new WaitForSeconds(solveDelay);
 

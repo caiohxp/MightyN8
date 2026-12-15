@@ -27,6 +27,9 @@ public class Enemy : MonoBehaviour, IAtingivel
     
     [HideInInspector] public bool isKnockedDown = false;
     [HideInInspector] public bool solved = false;
+
+    [Header("Questão da Prova")]
+    public QuestionCollectible questaoVinculada;
     
     protected bool movingRight = true;
     protected bool onFloor = true;
@@ -143,6 +146,8 @@ public class Enemy : MonoBehaviour, IAtingivel
                 scriptDaChave.portaoAlvo = this.portaoQueVaiAbrir;
             }
         }
+
+        if (questaoVinculada != null) questaoVinculada.RegistrarProgresso();
     }
 
     public virtual void Move()

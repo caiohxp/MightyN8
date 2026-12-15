@@ -200,6 +200,8 @@ public class CentipedeEnemy : Enemy
 
     protected override void Solved()
     {
+
+        if (questaoVinculada != null) questaoVinculada.RegistrarProgresso();
         if (solved) return;
         solved = true;
 

@@ -15,6 +15,9 @@ public class FloorBlock : MonoBehaviour
     protected SpriteRenderer varSprite;
     public Player player;
 
+    [Header("Questão da Prova")]
+    public QuestionCollectible questaoVinculada;
+
     void Start()
     {
         valueText = valueTransform.GetComponentInChildren<TextMeshProUGUI>();
@@ -34,6 +37,8 @@ public class FloorBlock : MonoBehaviour
         correctAnswer = true;
         // PlayerData.instance.plusBullets += 5;
         // PlayerData.instance.minusBullets += 5;
+
+        if (questaoVinculada != null) questaoVinculada.RegistrarProgresso();
     }
 
     void wrong()

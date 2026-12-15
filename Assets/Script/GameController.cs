@@ -7,8 +7,9 @@ using TMPro;
 
 public class GameController : MonoBehaviour
 {
-    public int totalEnemys;
     private bool jogoPausado = false;
+    private bool telaFinalAberta = false;
+
     public static GameController instance;
     public GameObject gameOver;
     public GameObject aprovacao;
@@ -17,16 +18,17 @@ public class GameController : MonoBehaviour
     public GameObject pause;
     public Transform notaReprovacao;
     private TextMeshProUGUI notaText;
-    // Start is called before the first frame update
+
     void Awake()
     {
         instance = this;
+        Time.timeScale = 1f;
     }
 
-    void Update(){
-        if (Input.GetKeyDown(KeyCode.Escape))
+    void Update()
+    {
+        if (!telaFinalAberta && Input.GetKeyDown(KeyCode.Escape))
         {
-            // Chama o método para pausar o jogo
             AlternarPausa();
         }
     }
@@ -34,59 +36,93 @@ public class GameController : MonoBehaviour
     public void FecharJogo()
     {
         #if UNITY_EDITOR
-                // No editor, apenas para de executar a cena
-                UnityEditor.EditorApplication.isPlaying = false;
+            UnityEditor.EditorApplication.isPlaying = false;
         #else
-                // Em uma build, fecha o jogo normalmente
-                Application.Quit();
+            Application.Quit();
         #endif
     }
 
-    void AlternarPausa()
+    public void AlternarPausa()
     {
-        // Inverte o valor da variável para indicar se o jogo está pausado ou não
-        jogoPausado = !jogoPausado;
+        if (telaFinalAberta) return;
 
-        // Pausa ou despausa o jogo dependendo do valor da variável
+        jogoPausado = !jogoPausado;
         Time.timeScale = jogoPausado ? 0f : 1f;
 
-        // Se quiser, pode também exibir um menu de pausa ou outras ações ao pausar o jogo
-        if (jogoPausado)
+        if (pause != null)
         {
-            pause.SetActive(true);
-        }
-        else
-        {
-            pause.SetActive(false);
-            Debug.Log("Jogo despausado!");
+            pause.SetActive(jogoPausado);
         }
     }
 
-    public void ShowGameOver(){
-        gameOver.SetActive(true);
+    public void ShowGameOver()
+    {
+        if (telaFinalAberta) return;
+
+        telaFinalAberta = true;
+        Time.timeScale = 0f;
+
+        if (gameOver != null)
+        {
+            gameOver.SetActive(true);
+        }
     }
 
-    public void ChangeScene(string lvlgame){
-        if(lvlgame.Equals("fase2")){
-            // PlayerData.instance.plusBullets +=10;
-            // PlayerData.instance.minusBullets += 20;
+    public void ChangeScene(string lvlgame)
+    {
+        Time.timeScale = 1f;
+
+        if (lvlgame.Equals("fase2") && PlayerData.instance != null)
+        {
             PlayerData.instance.totalPoints = 0;
             DontDestroyOnLoad(PlayerData.instance.gameObject);
         }
+
         SceneManager.LoadScene(lvlgame);
     }
 
-    public void CalcNota(){
-        float nota = ((float)PlayerData.instance.totalPoints/totalEnemys)*10;
-        if(nota >= 7){
-            aprovacao.SetActive(true);
-            notaText = notaAprovacao.GetComponentInChildren<TextMeshProUGUI>();
-            notaText.text = nota.ToString("0.00");
-        } else{
-            reprovacao.SetActive(true);
-            notaText = notaReprovacao.GetComponentInChildren<TextMeshProUGUI>();
-            notaText.text = nota.ToString("0.00");
+    public void CalcNota()
+    {
+        if (telaFinalAberta) return;
+
+        telaFinalAberta = true;
+        Time.timeScale = 0f;
+
+        // Pega todas as questões da fase (o 'true' inclui objetos desativados)
+        QuestionCollectible[] questoesDaFase = FindObjectsOfType<QuestionCollectible>(true);
+
+        float pontosObtidos = 0f;
+        float pontosTotais = 0f;
+
+        foreach (QuestionCollectible questao in questoesDaFase)
+        {
+            pontosObtidos += questao.PontuacaoObtida;
+            pontosTotais += questao.valorDaQuestao;
+
+            Debug.Log($"[Prova] {questao.name}: {questao.ObjetivosConcluidos}/{questao.totalObjetivos} -> {questao.PontuacaoObtida:0.00}/{questao.valorDaQuestao:0.00}");
+        }
+
+        // Normaliza sempre para escala 0 a 10 (se a soma das questões já for 10, o valor é exato)
+        float nota = pontosTotais > 0f ? (pontosObtidos / pontosTotais) * 10f : 0f;
+        nota = Mathf.Clamp(nota, 0f, 10f);
+
+        if (nota >= 7f)
+        {
+            if (aprovacao != null) aprovacao.SetActive(true);
+            if (notaAprovacao != null)
+            {
+                notaText = notaAprovacao.GetComponentInChildren<TextMeshProUGUI>();
+                if (notaText != null) notaText.text = nota.ToString("0.00");
+            }
+        }
+        else
+        {
+            if (reprovacao != null) reprovacao.SetActive(true);
+            if (notaReprovacao != null)
+            {
+                notaText = notaReprovacao.GetComponentInChildren<TextMeshProUGUI>();
+                if (notaText != null) notaText.text = nota.ToString("0.00");
+            }
         }
     }
-    
 }
