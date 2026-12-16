@@ -19,7 +19,7 @@ public class GeometricMachine : MonoBehaviour
         [Tooltip("Prefab da figura que a máquina atira (precisa de GeometricTarget, Rigidbody2D e Collider2D)")]
         public GameObject prefab;
 
-        [Tooltip("Imagem que aparece no outdoor ANTES de acertar (silhouette ou texto)")]
+        [Tooltip("Imagem padrão que aparece no outdoor ANTES de acertar (silhouette ou texto)")]
         [FormerlySerializedAs("silhueta")]
         public Sprite silhouette;
 
@@ -52,13 +52,16 @@ public class GeometricMachine : MonoBehaviour
     public Sprite disabledSprite;
 
     [Header("A Sequência do Outdoor")]
-    [Tooltip("IDs (posição na lista 'Figuras') na ordem que o Otto precisa acertar. Ex: 3, 0, 3, 1")]
+    [Tooltip("IDs (posição na lista 'Figuras') na ordem que o Otto precisa acertar. Ex: 0, 1, 0, 1")]
     [FormerlySerializedAs("sequenciaCorreta")]
     public List<int> correctSequence;
 
     [Tooltip("Um SpriteRenderer por posição da sequência, na mesma ordem (slot 0 = primeira figura). Têm que ser objetos da cena, não prefabs.")]
     [FormerlySerializedAs("slotsDoOutdoor")]
     public List<SpriteRenderer> billboardSlots;
+
+    [Tooltip("Opcional: substitui a silhueta padrão de slots específicos (ex: coloque '?' no Element 3). Deixe vazio (None) nos slots que usam a silhueta normal.")]
+    public List<Sprite> slotSilhouetteOverrides = new List<Sprite>();
 
     [Header("Quando o puzzle for resolvido")]
     [Tooltip("Ligue aqui a abertura do portão, por exemplo")]
@@ -76,7 +79,6 @@ public class GeometricMachine : MonoBehaviour
     {
         if (animator == null) animator = GetComponent<Animator>();
         if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
-
     }
 
     void Start()
@@ -157,7 +159,14 @@ public class GeometricMachine : MonoBehaviour
         for (int i = 0; i < correctSequence.Count; i++)
         {
             if (i >= billboardSlots.Count || billboardSlots[i] == null) continue;
-            billboardSlots[i].sprite = shapes[correctSequence[i]].silhouette;
+
+            Sprite overrideSprite = (slotSilhouetteOverrides != null && i < slotSilhouetteOverrides.Count)
+                ? slotSilhouetteOverrides[i]
+                : null;
+
+            billboardSlots[i].sprite = overrideSprite != null
+                ? overrideSprite
+                : shapes[correctSequence[i]].silhouette;
         }
     }
 
