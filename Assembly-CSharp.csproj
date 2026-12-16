@@ -85,6 +85,7 @@
     <Compile Include="Assets\Script\SequenceKey.cs" />
     <Compile Include="Assets\Script\IAtingivel.cs" />
     <Compile Include="Assets\Script\CalcNota.cs" />
+    <Compile Include="Assets\Script\FinishLine.cs" />
     <Compile Include="Assets\Script\MathEvaluator.cs" />
     <Compile Include="Assets\Script\Counters.cs" />
     <Compile Include="Assets\Script\Gate.cs" />

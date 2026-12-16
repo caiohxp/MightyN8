@@ -411,7 +411,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 29270444}
-  - component: {fileID: 29270443}
+  - component: {fileID: 29270446}
+  - component: {fileID: 29270445}
   m_Layer: 0
   m_Name: silhuette4
   m_TagString: Untagged
@@ -419,8 +420,120 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!212 &29270443
-SpriteRenderer:
+--- !u!224 &29270444
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 29270442}
+  m_LocalRotation: {x: -0, y: -1, z: -0, w: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.5254089, y: 0.5254089, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1782191381}
+  m_RootOrder: -1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 17.9056, y: 25.719893}
+  m_SizeDelta: {x: 3.1203, y: 2.0133}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &29270445
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 29270442}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: '?'
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 24
+  m_fontSizeBase: 24
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_enableWordWrapping: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 1
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 0
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  _SortingLayer: 0
+  _SortingLayerID: 0
+  _SortingOrder: 0
+  m_hasFontAssetChanged: 0
+  m_renderer: {fileID: 29270446}
+  m_maskType: 0
+--- !u!23 &29270446
+MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -434,12 +547,12 @@ SpriteRenderer:
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
+  m_RayTracingMode: 2
   m_RayTraceProcedural: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -452,40 +565,15 @@ SpriteRenderer:
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
   m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
+  m_SelectedEditorRenderState: 3
   m_MinimumChartSize: 4
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 1358112377
-  m_SortingLayer: 3
+  m_SortingLayerID: 918558823
+  m_SortingLayer: 2
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 6a42b5f92a9189e49a45ab84333d7a44, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 2, y: 2}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
-  m_SpriteSortPoint: 0
---- !u!4 &29270444
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 29270442}
-  m_LocalRotation: {x: -0, y: -1, z: -0, w: 0}
-  m_LocalPosition: {x: 18, y: 25.70852, z: 0}
-  m_LocalScale: {x: 0.5254089, y: 0.5254089, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1782191381}
-  m_RootOrder: -1
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &36869363
 GameObject:
   m_ObjectHideFlags: 0
@@ -971,7 +1059,7 @@ SpriteRenderer:
   m_SortingLayerID: 1358112377
   m_SortingLayer: 3
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 0be07008d75207041b9890aa46571367, type: 3}
+  m_Sprite: {fileID: 21300000, guid: c126b954effc3774886fc7e1a0a94ffe, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -4461,11 +4549,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5914122583080695525, guid: ca1eb3ddec5637448a2eb6c0814a0d5b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -24.680481
+      value: -31.745914
       objectReference: {fileID: 0}
     - target: {fileID: 5914122583080695525, guid: ca1eb3ddec5637448a2eb6c0814a0d5b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -49.600002
+      value: -49.7
       objectReference: {fileID: 0}
     - target: {fileID: 5914122583080695525, guid: ca1eb3ddec5637448a2eb6c0814a0d5b, type: 3}
       propertyPath: m_LocalPosition.z
@@ -6551,7 +6639,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 721993014}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 126.07, y: -48.829998, z: 0}
+  m_LocalPosition: {x: 99.56, y: -49.49, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7675,11 +7763,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1005930232062930682, guid: b66d729d08cde2046990ee557f9cf9d3, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -24.680481
+      value: -31.745914
       objectReference: {fileID: 0}
     - target: {fileID: 1005930232062930682, guid: b66d729d08cde2046990ee557f9cf9d3, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -49.600002
+      value: -49.7
       objectReference: {fileID: 0}
     - target: {fileID: 1005930232062930682, guid: b66d729d08cde2046990ee557f9cf9d3, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -7693,9 +7781,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1331614039874847434, guid: b66d729d08cde2046990ee557f9cf9d3, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -3.88
+      objectReference: {fileID: 0}
     - target: {fileID: 4039654514262818694, guid: b66d729d08cde2046990ee557f9cf9d3, type: 3}
       propertyPath: m_Enabled
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4279245309463349344, guid: b66d729d08cde2046990ee557f9cf9d3, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4529836361428789528, guid: b66d729d08cde2046990ee557f9cf9d3, type: 3}
       propertyPath: m_LocalScale.x
@@ -7725,6 +7821,14 @@ PrefabInstance:
       propertyPath: m_text
       value: "1) Considere a seguinte sequ\xEAncia de n\xFAmeros pares: 2, 4, 6,
         8, ... Qual n\xFAmero completa a sequ\xEAncia corretamente?"
+      objectReference: {fileID: 0}
+    - target: {fileID: 5875004940671026774, guid: b66d729d08cde2046990ee557f9cf9d3, type: 3}
+      propertyPath: m_fontSize
+      value: 1.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5875004940671026774, guid: b66d729d08cde2046990ee557f9cf9d3, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 1.4
       objectReference: {fileID: 0}
     - target: {fileID: 5875004940671026774, guid: b66d729d08cde2046990ee557f9cf9d3, type: 3}
       propertyPath: m_VerticalAlignment
@@ -9381,7 +9485,7 @@ SpriteRenderer:
   m_SortingLayerID: 1358112377
   m_SortingLayer: 3
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 6a42b5f92a9189e49a45ab84333d7a44, type: 3}
+  m_Sprite: {fileID: 21300000, guid: c126b954effc3774886fc7e1a0a94ffe, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -9527,12 +9631,12 @@ MonoBehaviour:
   animator: {fileID: 1048242738}
   spriteRenderer: {fileID: 1048242739}
   disabledSprite: {fileID: -1152611315, guid: 8d09a64cea4e2e54cbe27e89df8a2f4a, type: 3}
-  correctSequence: 00000000010000000200000003000000
+  correctSequence: 00000000010000000000000001000000
   billboardSlots:
   - {fileID: 511530114}
   - {fileID: 2009008943}
   - {fileID: 1544436418}
-  - {fileID: 29270443}
+  - {fileID: 0}
   onComplete:
     m_PersistentCalls:
       m_Calls: []
@@ -9699,7 +9803,7 @@ SpriteRenderer:
   m_SortingLayerID: 1358112377
   m_SortingLayer: 3
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 5d9b95f67009dc0498eb5287d3f55b1a, type: 3}
+  m_Sprite: {fileID: 21300000, guid: ef3dacd9a585b2b41849a1ef90995eb3, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -10337,7 +10441,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 77cb561b0b34efe4781c7d73ffb20c41, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  pergunta: "3) Iguale os valores da Gangorra da Equival\xEAncia"
+  pergunta: "4) Pise na letra que tem o n\xFAmero par: \n\na) 3\tb) 9\tc) 18"
   valorDaQuestao: 1
   totalObjetivos: 1
   spriteQuestao: {fileID: 0}
@@ -10569,7 +10673,7 @@ SpriteRenderer:
   m_SortingLayerID: 1358112377
   m_SortingLayer: 3
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 55856d06824655b4cbb183867f666247, type: 3}
+  m_Sprite: {fileID: 21300000, guid: ef3dacd9a585b2b41849a1ef90995eb3, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -11071,7 +11175,7 @@ MonoBehaviour:
   animator: {fileID: 1210480416}
   spriteRenderer: {fileID: 1210480417}
   disabledSprite: {fileID: -1152611315, guid: 8d09a64cea4e2e54cbe27e89df8a2f4a, type: 3}
-  correctSequence: 00000000010000000200000003000000
+  correctSequence: 02000000020000000100000001000000
   billboardSlots:
   - {fileID: 1172632954}
   - {fileID: 1048705843}
@@ -13208,7 +13312,7 @@ SpriteRenderer:
   m_SortingLayerID: 1358112377
   m_SortingLayer: 3
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 0be07008d75207041b9890aa46571367, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 55856d06824655b4cbb183867f666247, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -86916,7 +87020,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9056987658609804596}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -37.4, y: -54.4, z: -1.2688437}
+  m_LocalPosition: {x: -43.4, y: -54.5, z: -1.2688437}
   m_LocalScale: {x: 2.4113, y: 2.4113, z: 2.4113}
   m_ConstrainProportionsScale: 0
   m_Children:
